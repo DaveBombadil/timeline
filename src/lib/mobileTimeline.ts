@@ -1,8 +1,8 @@
 import type { Lang, Plan, Span, Task, Text } from "../data/types";
 import { addDays } from "../data/types";
 
-/** Phase identity colours: a cool ramp from accent blue to olive. */
-export const PHASE_COLORS = ["#2a6a97", "#2f8187", "#3f8a6e", "#6c8a58", "#8f7a4e"];
+/** Phase identity colours: warm at the start of the process, cooling to the app blue. */
+export const PHASE_COLORS = ["#a25c36", "#8f7036", "#577747", "#2f7f7c", "#2a6a97"];
 
 export interface PhaseBlock {
   id: string;
