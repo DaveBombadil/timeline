@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { Lang, Plan, Status, Task } from "../data/types";
+import type { Lang, Plan, Status, Task, Text } from "../data/types";
 import { schedule, todayIso } from "../data/types";
 import { defaultPlan } from "../data/defaultPlan";
 
@@ -13,6 +13,28 @@ interface Stored {
 const clone = (value: Plan): Plan => JSON.parse(JSON.stringify(value)) as Plan;
 
 const LANGS: Lang[] = ["es", "de", "en"];
+
+/* The base plan used to name the owner "Interesada"; keep saved plans in step. */
+const OLD_OWNER: Record<string, string> = {
+  Interesada: "Tú",
+  Antragstellerin: "Sie",
+  Applicant: "You",
+  "Interesada / empleador": "Tú / empleador",
+  "Antragstellerin / Arbeitgeber": "Sie / Arbeitgeber",
+  "Applicant / employer": "You / employer",
+};
+
+function migrateOwner(owner?: Text): Text | undefined {
+  if (!owner) return undefined;
+  let changed = false;
+  const next: Text = {};
+  for (const [code, value] of Object.entries(owner)) {
+    const replacement = typeof value === "string" ? OLD_OWNER[value] : undefined;
+    if (replacement) changed = true;
+    next[code as Lang] = replacement ?? value;
+  }
+  return changed ? next : owner;
+}
 
 function browserLang(): Lang {
   if (typeof navigator === "undefined") return "es";
@@ -40,6 +62,7 @@ export function normalise(raw: unknown): Plan | null {
     )
     .map((task) => ({
       ...task,
+      owner: migrateOwner(task.owner),
       phaseId: ids.has(task.phaseId) ? task.phaseId : phases[0].id,
       durationDays: Number.isFinite(task.durationDays)
         ? Math.max(0, Math.round(task.durationDays))

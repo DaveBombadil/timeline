@@ -152,7 +152,7 @@ explicación y permite insertar una plantilla de ejemplo en el cuadro con un cli
 
 ### Tarea 1.1 — Identificar la autoridad alemana competente
 - **Descripción:** Localizar el Landesamt, Regierungspräsidium o Bezirksregierung.
-- **Responsable:** Interesada
+- **Responsable:** Tú
 - **Duración:** 3 días
 - **Depende de:** Tarea 1.0
 - **Estado:** Pendiente

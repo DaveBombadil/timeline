@@ -195,7 +195,7 @@ const es: Strings = {
 
 ### Tarea 1.1 — Reunir los documentos
 - **Descripción:** Reúne los originales y las copias.
-- **Responsable:** Interesada
+- **Responsable:** Tú
 - **Duración:** 5 días
 - **Estado:** Pendiente
 - **Documentación necesaria:**
@@ -207,7 +207,7 @@ const es: Strings = {
 
 ### Tarea 2.1 — Presentar el expediente
 - **Descripción:** Registra la solicitud y guarda el justificante.
-- **Responsable:** Interesada
+- **Responsable:** Tú
 - **Duración:** 1 día
 - **Depende de:** Tarea 1.1
 - **Estado:** Pendiente
@@ -342,7 +342,7 @@ const de: Strings = {
 
 ### Aufgabe 1.1 — Unterlagen sammeln
 - **Beschreibung:** Originale und Kopien zusammentragen.
-- **Verantwortlich:** Antragstellerin
+- **Verantwortlich:** Sie
 - **Dauer:** 5 Tage
 - **Status:** Offen
 - **Benötigte Unterlagen:**
@@ -354,7 +354,7 @@ const de: Strings = {
 
 ### Aufgabe 2.1 — Antrag einreichen
 - **Beschreibung:** Antrag stellen und die Eingangsbestätigung aufbewahren.
-- **Verantwortlich:** Antragstellerin
+- **Verantwortlich:** Sie
 - **Dauer:** 1 Tag
 - **Hängt ab von:** Aufgabe 1.1
 - **Status:** Offen
@@ -489,7 +489,7 @@ const en: Strings = {
 
 ### Task 1.1 — Collect the documents
 - **Description:** Gather the originals and copies.
-- **Owner:** Applicant
+- **Owner:** You
 - **Duration:** 5 days
 - **Status:** Pending
 - **Required documents:**
@@ -501,7 +501,7 @@ const en: Strings = {
 
 ### Task 2.1 — File the application
 - **Description:** Submit the application and keep the receipt.
-- **Owner:** Applicant
+- **Owner:** You
 - **Duration:** 1 day
 - **Depends on:** Task 1.1
 - **Status:** Pending
