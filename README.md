@@ -85,8 +85,9 @@ Es un cambio de arquitectura aparte, no un requisito del despliegue.
   (`schedule()` en `src/data/types.ts`, camino más largo sobre el grafo). Las tareas sin dependencia
   arrancan en el día 0 y se solapan.
 - **Fecha de inicio** editable: todo el gráfico se recalcula a partir de ella.
-- **Tres escalas** en escritorio: Compacta, Normal (se estira para ocupar el ancho disponible) y
-  Detalle.
+- **Tres escalas** en escritorio: Compacta (todo el plan de un vistazo), Normal (se estira para
+  ocupar el ancho disponible) y Detalle (siempre al menos el doble de ancha que Normal, con marcas
+  de semana en el eje).
 - **Edición por tarea**: título, descripción, responsable, aviso, fase, duración en días,
   dependencias, estado (pendiente / hecha / no aplica), información y enlaces. Los cambios se
   guardan solos: no hay botón de guardar.
@@ -95,7 +96,9 @@ Es un cambio de arquitectura aparte, no un requisito del despliegue.
   «Depende de» / «Bloquea a».
 - **Dependencias y bloqueos visibles**: el cronograma dibuja flechas entre tareas dependientes y las
   tareas bloqueadas aparecen rayadas y con candado; la vista de lista muestra una etiqueta
-  «Bloqueada». El conmutador «Dependencias» oculta o muestra las flechas.
+  «Bloqueada». Las flechas que bloquean (la tarea de origen sigue pendiente) van en rojo; cuando la
+  tarea de origen ya está hecha pasan a verde, y las omitidas salen en gris discontinuo. El
+  conmutador «Dependencias» oculta o muestra las flechas.
 - **Alta de tareas y fases** sin salir de la interfaz.
 - **Importar / exportar `.md`**: pegar texto o elegir archivo; exporta el idioma activo.
 - **Enlace de traspaso**: «Compartir» genera una URL autocontenida con el plan actual (comprimido

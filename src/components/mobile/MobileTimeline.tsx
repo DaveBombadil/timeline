@@ -567,7 +567,7 @@ export function MobileTimeline({
                           ? "#4f9474"
                           : status === "skipped"
                             ? "#9aa9b4"
-                            : "#7393ab"
+                            : "#b0453a"
                       }
                     />
                   </marker>

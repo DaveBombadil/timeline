@@ -7,7 +7,7 @@ import { TaskPeek } from "./TaskPeek";
 
 export type Zoom = "compact" | "normal" | "detail";
 
-const PX: Record<Zoom, number> = { compact: 3, normal: 7, detail: 14 };
+const PX: Record<Zoom, number> = { compact: 3, normal: 7, detail: 24 };
 
 interface Arrow {
   key: string;
@@ -16,7 +16,7 @@ interface Arrow {
 }
 
 const ARROW_FILL: Record<Status, string> = {
-  pending: "#7393ab",
+  pending: "#b0453a",
   done: "#4f9474",
   skipped: "#9aa9b4",
 };
@@ -48,6 +48,18 @@ function monthSegments(startIso: string, totalDays: number, lang: Lang) {
     guard += 1;
   }
   return segments;
+}
+
+function weekTicks(startIso: string, totalDays: number, lang: Lang) {
+  const start = new Date(`${startIso}T00:00:00`);
+  if (Number.isNaN(start.getTime())) return [];
+  const firstMonday = (8 - (start.getDay() || 7)) % 7;
+  const dayNumber = new Intl.DateTimeFormat(locale(lang), { day: "numeric" });
+  const ticks: { key: string; offset: number; label: string }[] = [];
+  for (let offset = firstMonday; offset <= totalDays; offset += 7) {
+    ticks.push({ key: `w${offset}`, offset, label: dayNumber.format(addDays(startIso, offset)) });
+  }
+  return ticks;
 }
 
 export function Gantt({
@@ -96,10 +108,17 @@ export function Gantt({
 
   const avail = box.w;
   const fit = avail > 0 ? Math.floor((avail - box.label - 20) / totalDays) : 0;
-  const px = zoom === "normal" ? Math.max(PX.normal, Math.min(fit, 22)) : PX[zoom];
+  /* Normal fills the width; detail is always clearly wider (≥2×) and adds week marks. */
+  const normalPx = Math.max(PX.normal, Math.min(fit, 18));
+  const detailPx = Math.max(PX.detail, Math.round(normalPx * 2));
+  const px = zoom === "normal" ? normalPx : zoom === "detail" ? detailPx : PX.compact;
   const segments = useMemo(
     () => monthSegments(plan.startDate, totalDays, lang),
     [plan.startDate, totalDays, lang],
+  );
+  const weeks = useMemo(
+    () => (zoom === "detail" ? weekTicks(plan.startDate, totalDays, lang) : []),
+    [zoom, plan.startDate, totalDays, lang],
   );
 
   const today = todayIso();
@@ -233,16 +252,27 @@ export function Gantt({
         <div className="gantt__scroll" ref={scrollRef}>
           <div className="gantt__head">
             <div className="gantt__corner">{s.columns}</div>
-            <div className="gantt__months" style={{ width: px * totalDays }}>
-              {segments.map((segment) => (
-                <div
-                  key={segment.key}
-                  className="gantt__month"
-                  style={{ left: segment.offset * px, width: segment.width * px }}
-                >
-                  {segment.width * px >= 46 && <span>{segment.label}</span>}
+            <div className="gantt__axis" style={{ width: px * totalDays }}>
+              <div className="gantt__months">
+                {segments.map((segment) => (
+                  <div
+                    key={segment.key}
+                    className="gantt__month"
+                    style={{ left: segment.offset * px, width: segment.width * px }}
+                  >
+                    {segment.width * px >= 46 && <span>{segment.label}</span>}
+                  </div>
+                ))}
+              </div>
+              {weeks.length > 0 && (
+                <div className="gantt__weeks" aria-hidden="true">
+                  {weeks.map((week) => (
+                    <span key={week.key} style={{ left: week.offset * px }}>
+                      {week.label}
+                    </span>
+                  ))}
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
