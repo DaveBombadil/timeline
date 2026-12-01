@@ -1,7 +1,7 @@
 import type { Lang } from "../../data/types";
 import { LANGS, formatDate } from "../../data/types";
 import type { Strings } from "../../data/ui";
-import { Check, Download, Reset, Upload, X } from "../Icons";
+import { Check, Download, Link, Reset, Upload, X } from "../Icons";
 import { MobileSheet } from "./MobileSheet";
 
 export function MobileMenu({
@@ -17,6 +17,7 @@ export function MobileMenu({
   onStartDate,
   onImport,
   onExport,
+  onShare,
   onReset,
 }: {
   open: boolean;
@@ -31,6 +32,7 @@ export function MobileMenu({
   onStartDate: (value: string) => void;
   onImport: () => void;
   onExport: () => void;
+  onShare: () => void;
   onReset: () => void;
 }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
@@ -113,6 +115,16 @@ export function MobileMenu({
           >
             <Download size={17} />
             <span>{s.exportMd}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              onShare();
+              onClose();
+            }}
+          >
+            <Link size={17} />
+            <span>{s.shareLink}</span>
           </button>
           <button type="button" className="is-danger" onClick={onReset}>
             <Reset size={17} />

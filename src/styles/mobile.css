@@ -1595,6 +1595,11 @@
     animation: m-rise 300ms var(--ease);
   }
 
+  .modal__panel--compact {
+    height: auto;
+    max-height: 84dvh;
+  }
+
   .modal__head {
     padding-top: 6px;
   }

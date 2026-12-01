@@ -63,8 +63,11 @@ Si algún día se publica en la raíz del dominio haría falta además `A @ → 
 ### 3. ¿Hace falta Supabase?
 
 No para publicar. El plan y las marcas se guardan en `localStorage` (`matrona-plan-v3`): cada
-dispositivo tiene su copia, y para pasarla de uno a otro se exporta e importa el `.md`. Supabase solo
-tiene sentido si quieres que móvil y ordenador compartan **el mismo** plan en la nube:
+dispositivo tiene su copia. Para pasarla de uno a otro hay dos caminos sin servidor: exportar e
+importar el `.md`, o usar «Copiar enlace», que mete el plan entero comprimido (gzip + base64url) en
+el fragmento de la URL. El fragmento no se envía al servidor ni aparece en `Referer`; al abrir el
+enlace en otro dispositivo la app muestra un resumen y solo sustituye la copia local si se confirma.
+Supabase solo tiene sentido si quieres que móvil y ordenador compartan **el mismo** plan en la nube:
 
 - una tabla `plans` (`id`, `data jsonb`, `updated_at`, `user_id`), con RLS activado y Supabase Auth
   por enlace mágico; sin RLS, cualquiera con la `anon key` podría leer el plan;
@@ -95,6 +98,10 @@ Es un cambio de arquitectura aparte, no un requisito del despliegue.
   «Bloqueada». El conmutador «Dependencias» oculta o muestra las flechas.
 - **Alta de tareas y fases** sin salir de la interfaz.
 - **Importar / exportar `.md`**: pegar texto o elegir archivo; exporta el idioma activo.
+- **Enlace de traspaso**: «Copiar enlace» genera una URL autocontenida con el plan actual (comprimido
+  en el fragmento, `src/lib/share.ts`). Al abrirla en otro dispositivo se muestra un resumen y se
+  importa solo si se confirma; nunca pisa la copia local sin permiso. Es una foto fija: si sigues
+  editando, vuelve a copiar el enlace. El enlace también sirve de copia de seguridad.
 - **Persistencia local automática** con «Restaurar plan» para volver al plan base.
 - **Tres idiomas** de interfaz (ES/DE/EN). El plan por defecto está traducido a los tres; lo que se
   importa conserva los idiomas que traiga el archivo.
@@ -106,7 +113,8 @@ app cambia de piel; el escritorio no cambia. La interfaz móvil está pensada pa
 leer el plan con un eje temporal claro:
 
 - **Barra superior compacta** con el rango del plan, el progreso, el selector de idioma
-  (ES/DE/EN, siempre visible) y un menú «⋯» (fecha de inicio, importar / exportar / restaurar).
+  (ES/DE/EN, siempre visible) y un menú «⋯» (fecha de inicio, importar / exportar / copiar enlace /
+  restaurar).
 - **Navegación inferior** fija: Cronograma · nueva tarea · Lista.
 - **Cronograma real, con un solo eje temporal**. La columna de tareas queda congelada a la izquierda
   (156 px por defecto en vertical y 210 px en apaisado) y el gráfico se desplaza en horizontal sobre

@@ -21,7 +21,7 @@ function browserLang(): Lang {
 }
 
 /** Storage is user-editable: rebuild a plan we can trust, or reject it. */
-function normalise(raw: unknown): Plan | null {
+export function normalise(raw: unknown): Plan | null {
   if (!raw || typeof raw !== "object") return null;
   const candidate = raw as Partial<Plan>;
   if (!Array.isArray(candidate.phases) || !Array.isArray(candidate.tasks)) return null;

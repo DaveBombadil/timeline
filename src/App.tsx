@@ -1,7 +1,9 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import type { Plan } from "./data/types";
 import { addDays, isoOf, pick, planSpan, progressOf } from "./data/types";
 import { IMAGE_URL, strings } from "./data/ui";
 import { downloadMarkdown } from "./lib/markdown";
+import { clearShareLink, encodeShareLink, hasShareHash, readShareLink } from "./lib/share";
 import { useStore } from "./lib/store";
 import { useIsMobile } from "./lib/useIsMobile";
 import { Toolbar } from "./components/Toolbar";
@@ -11,6 +13,7 @@ import type { Zoom } from "./components/Gantt";
 import { TaskList } from "./components/TaskList";
 import { Drawer } from "./components/Drawer";
 import { ImportDialog } from "./components/ImportDialog";
+import { ShareDialog } from "./components/ShareDialog";
 import { Check } from "./components/Icons";
 import { MobileBar, MobileNav } from "./components/mobile/MobileChrome";
 import { MobileLangSheet } from "./components/mobile/MobileLangSheet";
@@ -34,6 +37,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
+  const [incoming, setIncoming] = useState<Plan | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const counts = progressOf(plan);
@@ -46,6 +50,43 @@ export default function App() {
     setToast(message);
     window.setTimeout(() => setToast(null), 2600);
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    const read = () => {
+      void readShareLink().then((plan) => {
+        if (!active) return;
+        if (plan) {
+          setIncoming(plan);
+        } else if (hasShareHash()) {
+          clearShareLink();
+          showToast(s.shareInvalid);
+        }
+      });
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => {
+      active = false;
+      window.removeEventListener("hashchange", read);
+    };
+  }, [s, showToast]);
+
+  const handleShare = useCallback(async () => {
+    let url: string;
+    try {
+      url = await encodeShareLink(plan);
+    } catch {
+      showToast(s.shareError);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(s.shareCopied);
+    } catch {
+      window.prompt(s.shareCopyManual, url);
+    }
+  }, [plan, s, showToast]);
 
   const selectedTask = plan.tasks.find((task) => task.id === selected);
   const detailTask = plan.tasks.find((task) => task.id === detailId) ?? null;
@@ -106,7 +147,7 @@ export default function App() {
   };
 
   if (mobile) {
-    const overlayOpen = Boolean(detailTask || drawerTask || menuOpen || langOpen || importOpen);
+    const overlayOpen = Boolean(detailTask || drawerTask || menuOpen || langOpen || importOpen || incoming);
 
     return (
       <>
@@ -158,7 +199,7 @@ export default function App() {
           plan={plan}
           lang={lang}
           s={s}
-          inert={Boolean(editId || importOpen)}
+          inert={Boolean(editId || importOpen || incoming)}
           onClose={() => setDetailId(null)}
           onEdit={setEditId}
           onToggle={handleToggle}
@@ -181,6 +222,7 @@ export default function App() {
             downloadMarkdown(plan, lang);
             showToast(s.exportMd);
           }}
+          onShare={handleShare}
           onReset={handleReset}
         />
 
@@ -221,6 +263,24 @@ export default function App() {
           />
         )}
 
+        {incoming && (
+          <ShareDialog
+            plan={incoming}
+            lang={lang}
+            s={s}
+            onImport={() => {
+              store.replacePlan(incoming);
+              clearShareLink();
+              setIncoming(null);
+              showToast(s.importOk);
+            }}
+            onClose={() => {
+              clearShareLink();
+              setIncoming(null);
+            }}
+          />
+        )}
+
         <div
           className="toast"
           data-visible={toast ? "true" : "false"}
@@ -239,7 +299,7 @@ export default function App() {
         <img src={IMAGE_URL} alt="" />
       </div>
 
-      <div className="chrome" inert={selectedTask || importOpen ? true : undefined}>
+      <div className="chrome" inert={selectedTask || importOpen || incoming ? true : undefined}>
       <Toolbar
         s={s}
         lang={lang}
@@ -257,6 +317,7 @@ export default function App() {
           downloadMarkdown(plan, lang);
           showToast(s.exportMd);
         }}
+        onShare={handleShare}
         onReset={() => {
           if (window.confirm(s.resetConfirm)) {
             store.reset();
@@ -342,6 +403,24 @@ export default function App() {
             showToast(s.importOk);
           }}
           onExport={() => downloadMarkdown(plan, lang)}
+        />
+      )}
+
+      {incoming && (
+        <ShareDialog
+          plan={incoming}
+          lang={lang}
+          s={s}
+          onImport={() => {
+            store.replacePlan(incoming);
+            clearShareLink();
+            setIncoming(null);
+            showToast(s.importOk);
+          }}
+          onClose={() => {
+            clearShareLink();
+            setIncoming(null);
+          }}
         />
       )}
 

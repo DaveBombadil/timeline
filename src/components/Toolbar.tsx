@@ -1,7 +1,7 @@
 import type { Lang } from "../data/types";
 import { LANGS, formatDate } from "../data/types";
 import type { Strings } from "../data/ui";
-import { Calendar, Download, Plus, Reset, Upload } from "./Icons";
+import { Calendar, Download, Link, Plus, Reset, Upload } from "./Icons";
 
 export type View = "gantt" | "list";
 
@@ -19,6 +19,7 @@ export function Toolbar({
   onNewTask,
   onImport,
   onExport,
+  onShare,
   onReset,
 }: {
   s: Strings;
@@ -34,6 +35,7 @@ export function Toolbar({
   onNewTask: () => void;
   onImport: () => void;
   onExport: () => void;
+  onShare: () => void;
   onReset: () => void;
 }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
@@ -145,6 +147,16 @@ export function Toolbar({
             >
               <Download size={15} />
               <span>{s.exportMd}</span>
+            </button>
+            <button
+              type="button"
+              className="btn"
+              onClick={onShare}
+              aria-label={s.shareLink}
+              title={s.shareLink}
+            >
+              <Link size={15} />
+              <span>{s.shareLink}</span>
             </button>
             <button type="button" className="btn btn--icon" onClick={onReset} title={s.reset} aria-label={s.reset}>
               <Reset size={15} />

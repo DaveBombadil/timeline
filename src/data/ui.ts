@@ -9,6 +9,16 @@ export interface Strings {
   newPhase: string;
   importMd: string;
   exportMd: string;
+  shareLink: string;
+  shareCopied: string;
+  shareCopyManual: string;
+  shareError: string;
+  shareTitle: string;
+  shareOverline: string;
+  shareBody: (phases: number, tasks: number, done: number) => string;
+  shareImport: string;
+  shareDiscard: string;
+  shareInvalid: string;
   reset: string;
   start: string;
   zoom: string;
@@ -116,6 +126,17 @@ const es: Strings = {
   newPhase: "Nueva fase",
   importMd: "Importar .md",
   exportMd: "Exportar .md",
+  shareLink: "Copiar enlace",
+  shareCopied: "Enlace copiado",
+  shareCopyManual: "Copia el enlace y ábrelo en el otro dispositivo",
+  shareError: "No se pudo crear el enlace",
+  shareTitle: "Enlace con un plan",
+  shareOverline: "Enlace recibido",
+  shareBody: (phases, tasks, done) =>
+    `Contiene un plan con ${phases} fases y ${tasks} tareas (${done === 1 ? "1 hecha" : `${done} hechas`}). Si lo importas, sustituirá el plan guardado en este dispositivo.`,
+  shareImport: "Importar plan",
+  shareDiscard: "Descartar",
+  shareInvalid: "El enlace no contiene un plan válido.",
   reset: "Restaurar plan",
   start: "Inicio del plan",
   zoom: "Escala",
@@ -250,6 +271,17 @@ const de: Strings = {
   newPhase: "Neue Phase",
   importMd: ".md importieren",
   exportMd: ".md exportieren",
+  shareLink: "Link kopieren",
+  shareCopied: "Link kopiert",
+  shareCopyManual: "Link kopieren und auf dem anderen Gerät öffnen",
+  shareError: "Link konnte nicht erstellt werden",
+  shareTitle: "Link mit einem Plan",
+  shareOverline: "Empfangener Link",
+  shareBody: (phases, tasks, done) =>
+    `Enthält einen Plan mit ${phases} Phasen und ${tasks} Aufgaben (${done} erledigt). Beim Import wird der auf diesem Gerät gespeicherte Plan ersetzt.`,
+  shareImport: "Plan importieren",
+  shareDiscard: "Verwerfen",
+  shareInvalid: "Der Link enthält keinen gültigen Plan.",
   reset: "Plan zurücksetzen",
   start: "Planbeginn",
   zoom: "Maßstab",
@@ -384,6 +416,17 @@ const en: Strings = {
   newPhase: "New phase",
   importMd: "Import .md",
   exportMd: "Export .md",
+  shareLink: "Copy link",
+  shareCopied: "Link copied",
+  shareCopyManual: "Copy the link and open it on the other device",
+  shareError: "Could not create the link",
+  shareTitle: "Link with a plan",
+  shareOverline: "Received link",
+  shareBody: (phases, tasks, done) =>
+    `It contains a plan with ${phases} phases and ${tasks} tasks (${done} done). Importing it will replace the plan saved on this device.`,
+  shareImport: "Import plan",
+  shareDiscard: "Discard",
+  shareInvalid: "The link does not contain a valid plan.",
   reset: "Reset plan",
   start: "Plan start",
   zoom: "Scale",
