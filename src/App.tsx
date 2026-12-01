@@ -1,0 +1,342 @@
+import { useCallback, useMemo, useState } from "react";
+import { addDays, isoOf, pick, planSpan, progressOf } from "./data/types";
+import { IMAGE_URL, strings } from "./data/ui";
+import { downloadMarkdown } from "./lib/markdown";
+import { useStore } from "./lib/store";
+import { useIsMobile } from "./lib/useIsMobile";
+import { Toolbar } from "./components/Toolbar";
+import type { View } from "./components/Toolbar";
+import { Gantt } from "./components/Gantt";
+import type { Zoom } from "./components/Gantt";
+import { TaskList } from "./components/TaskList";
+import { Drawer } from "./components/Drawer";
+import { ImportDialog } from "./components/ImportDialog";
+import { Check } from "./components/Icons";
+import { MobileBar, MobileNav } from "./components/mobile/MobileChrome";
+import { MobileMenu } from "./components/mobile/MobileMenu";
+import { MobileTaskList } from "./components/mobile/MobileTaskList";
+import { MobileTaskSheet } from "./components/mobile/MobileTaskSheet";
+import { MobileTimeline } from "./components/mobile/MobileTimeline";
+
+export default function App() {
+  const store = useStore();
+  const { plan, spans, lang } = store;
+  const s = strings[lang];
+  const mobile = useIsMobile();
+
+  const [view, setView] = useState<View>("gantt");
+  const [zoom, setZoom] = useState<Zoom>("normal");
+  const [selected, setSelected] = useState<string | null>(null);
+  const [detailId, setDetailId] = useState<string | null>(null);
+  const [editId, setEditId] = useState<string | null>(null);
+  const [lastPhaseId, setLastPhaseId] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+
+  const counts = progressOf(plan);
+  const endIso = useMemo(
+    () => isoOf(addDays(plan.startDate, planSpan(plan))),
+    [plan],
+  );
+
+  const showToast = useCallback((message: string) => {
+    setToast(message);
+    window.setTimeout(() => setToast(null), 2600);
+  }, []);
+
+  const selectedTask = plan.tasks.find((task) => task.id === selected);
+  const detailTask = plan.tasks.find((task) => task.id === detailId) ?? null;
+  const editTask = plan.tasks.find((task) => task.id === editId) ?? null;
+  const drawerTask = mobile ? editTask : selectedTask;
+
+  const handleToggle = (id: string) => {
+    const task = plan.tasks.find((item) => item.id === id);
+    if (!task) return;
+    store.setStatus(id, task.status === "done" ? "pending" : "done");
+  };
+
+  const handleInfoToggle = (taskId: string, index: number) => {
+    const task = plan.tasks.find((item) => item.id === taskId);
+    if (!task?.info || index < 0 || index >= task.info.length) return;
+    const current = task.infoDone ?? [];
+    const next = task.info.map((_, i) => (i === index ? !current[i] : Boolean(current[i])));
+    store.patchTask(taskId, { infoDone: next });
+  };
+
+  const handleNewTask = () => {
+    const phaseId =
+      selectedTask?.phaseId ?? plan.phases[0]?.id ?? "";
+    if (!phaseId) return;
+    const id = store.addTask(phaseId);
+    setSelected(id);
+  };
+
+  const handleAddInPhase = (phaseId: string) => {
+    const id = store.addTask(phaseId);
+    setSelected(id);
+  };
+
+  const handleMobileAdd = () => {
+    const phaseId = lastPhaseId ?? plan.phases[0]?.id;
+    if (!phaseId) return;
+    const id = store.addTask(phaseId);
+    setDetailId(null);
+    setEditId(id);
+  };
+
+  const openDetail = (id: string) => {
+    const task = plan.tasks.find((item) => item.id === id);
+    if (task) setLastPhaseId(task.phaseId);
+    setDetailId(id);
+  };
+
+  const closeDrawer = () => {
+    if (mobile) setEditId(null);
+    else setSelected(null);
+  };
+
+  const handleReset = () => {
+    if (!window.confirm(s.resetConfirm)) return;
+    store.reset();
+    setMenuOpen(false);
+    showToast(s.reset);
+  };
+
+  if (mobile) {
+    const overlayOpen = Boolean(detailTask || drawerTask || menuOpen || importOpen);
+
+    return (
+      <>
+        <div
+          className={`app app--mobile ${view === "gantt" ? "app--mobile--chart" : ""}`}
+          inert={overlayOpen ? true : undefined}
+        >
+          <div className="bg" aria-hidden="true">
+            <img src={IMAGE_URL} alt="" />
+          </div>
+
+          <MobileBar
+            s={s}
+            lang={lang}
+            done={counts.done}
+            total={counts.total}
+            startDate={plan.startDate}
+            endDate={endIso}
+            onMenu={() => setMenuOpen(true)}
+          />
+
+          <main className={view === "gantt" ? "m-main m-main--chart" : "m-main m-main--list"}>
+            {view === "gantt" ? (
+              <MobileTimeline
+                plan={plan}
+                spans={spans}
+                lang={lang}
+                s={s}
+                onSelect={openDetail}
+              />
+            ) : (
+              <MobileTaskList
+                plan={plan}
+                spans={spans}
+                lang={lang}
+                s={s}
+                onSelect={openDetail}
+                onToggle={handleToggle}
+              />
+            )}
+          </main>
+
+          <MobileNav s={s} view={view} onView={setView} onAdd={handleMobileAdd} />
+        </div>
+
+        <MobileTaskSheet
+          task={detailTask}
+          plan={plan}
+          lang={lang}
+          s={s}
+          inert={Boolean(editId || importOpen)}
+          onClose={() => setDetailId(null)}
+          onEdit={setEditId}
+          onToggle={handleToggle}
+          onInfoToggle={handleInfoToggle}
+        />
+
+        <MobileMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+          s={s}
+          lang={lang}
+          onLang={store.setLang}
+          done={counts.done}
+          total={counts.total}
+          startDate={plan.startDate}
+          endDate={endIso}
+          onStartDate={store.setStartDate}
+          onImport={() => setImportOpen(true)}
+          onExport={() => {
+            downloadMarkdown(plan, lang);
+            showToast(s.exportMd);
+          }}
+          onReset={handleReset}
+        />
+
+        {drawerTask && (
+          <Drawer
+            key={drawerTask.id}
+            task={drawerTask}
+            plan={plan}
+            lang={lang}
+            s={s}
+            onClose={closeDrawer}
+            onSave={(task) => {
+              store.patchTask(task.id, task);
+            }}
+            onDelete={store.deleteTask}
+            onAddPhase={store.addPhase}
+          />
+        )}
+
+        {importOpen && (
+          <ImportDialog
+            s={s}
+            startDate={plan.startDate}
+            onClose={() => setImportOpen(false)}
+            onImport={(next) => {
+              store.replacePlan(next);
+              showToast(s.importOk);
+            }}
+            onExport={() => downloadMarkdown(plan, lang)}
+          />
+        )}
+
+        <div
+          className="toast"
+          data-visible={toast ? "true" : "false"}
+          role="status"
+          aria-live="polite"
+        >
+          {toast}
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <div className="app">
+      <div className="bg" aria-hidden="true">
+        <img src={IMAGE_URL} alt="" />
+      </div>
+
+      <div className="chrome" inert={selectedTask || importOpen ? true : undefined}>
+      <Toolbar
+        s={s}
+        lang={lang}
+        onLang={store.setLang}
+        view={view}
+        onView={setView}
+        done={counts.done}
+        total={counts.total}
+        startDate={plan.startDate}
+        onStartDate={store.setStartDate}
+        endDate={endIso}
+        onNewTask={handleNewTask}
+        onImport={() => setImportOpen(true)}
+        onExport={() => {
+          downloadMarkdown(plan, lang);
+          showToast(s.exportMd);
+        }}
+        onReset={() => {
+          if (window.confirm(s.resetConfirm)) {
+            store.reset();
+            showToast(s.reset);
+          }
+        }}
+      />
+
+      <main className="main">
+        <div className="shell">
+          {view === "gantt" ? (
+            <Gantt
+              plan={plan}
+              spans={spans}
+              lang={lang}
+              s={s}
+              zoom={zoom}
+              onZoom={setZoom}
+              onSelect={setSelected}
+              onToggle={handleToggle}
+              onAddTask={handleAddInPhase}
+              onInfoToggle={handleInfoToggle}
+            />
+          ) : (
+            <TaskList
+              plan={plan}
+              spans={spans}
+              lang={lang}
+              s={s}
+              onSelect={setSelected}
+              onToggle={handleToggle}
+              onAddTask={handleAddInPhase}
+              onInfoToggle={handleInfoToggle}
+            />
+          )}
+
+          <footer className="foot">
+            <span>
+              <Check size={13} />
+              {s.saveFirst}
+            </span>
+            <span className="foot__sep" aria-hidden="true" />
+            <span>{pick({ es: "Actualizado el 1 de diciembre de 2026", de: "Aktualisiert am 1. Dezember 2026", en: "Updated 1 December 2026" }, lang)}</span>
+            <span className="foot__sep" aria-hidden="true" />
+            <span>
+              {pick(
+                {
+                  es: "Guía orientativa: no sustituye la respuesta oficial del Ministerio ni del Colegio.",
+                  de: "Orientierungshilfe: ersetzt nicht die offizielle Auskunft des Ministeriums oder der Kammer.",
+                  en: "Guidance only: it does not replace the official answer from the Ministry or the chamber.",
+                },
+                lang,
+              )}
+            </span>
+          </footer>
+        </div>
+      </main>
+      </div>
+
+      {selectedTask && (
+        <Drawer
+          key={selectedTask.id}
+          task={selectedTask}
+          plan={plan}
+          lang={lang}
+          s={s}
+          onClose={() => setSelected(null)}
+          onSave={(task) => {
+            store.patchTask(task.id, task);
+          }}
+          onDelete={store.deleteTask}
+          onAddPhase={store.addPhase}
+        />
+      )}
+
+      {importOpen && (
+        <ImportDialog
+          s={s}
+          startDate={plan.startDate}
+          onClose={() => setImportOpen(false)}
+          onImport={(next) => {
+            store.replacePlan(next);
+            showToast(s.importOk);
+          }}
+          onExport={() => downloadMarkdown(plan, lang)}
+        />
+      )}
+
+      <div className="toast" data-visible={toast ? "true" : "false"} role="status" aria-live="polite">
+        {toast}
+      </div>
+    </div>
+  );
+}
