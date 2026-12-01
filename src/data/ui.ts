@@ -41,6 +41,7 @@ export interface Strings {
   description: string;
   owner: string;
   dependsOn: string;
+  dependsHint: string;
   warning: string;
   info: string;
   links: string;
@@ -159,6 +160,8 @@ const es: Strings = {
   description: "Descripción",
   owner: "Responsable",
   dependsOn: "Depende de",
+  dependsHint:
+    "Marca las tareas que deben terminar antes. Si no marcas ninguna, esta tarea no depende de nada; para la relación inversa, ábrela en la otra tarea.",
   warning: "Aviso",
   info: "Documentación necesaria",
   links: "Recursos",
@@ -304,6 +307,8 @@ const de: Strings = {
   description: "Beschreibung",
   owner: "Verantwortlich",
   dependsOn: "Hängt ab von",
+  dependsHint:
+    "Markiere die Aufgaben, die vorher beendet sein müssen. Ohne Markierung hängt diese Aufgabe von nichts ab; für die umgekehrte Beziehung öffne sie in der anderen Aufgabe.",
   warning: "Warnung",
   info: "Benötigte Unterlagen",
   links: "Quellen",
@@ -449,6 +454,8 @@ const en: Strings = {
   description: "Description",
   owner: "Owner",
   dependsOn: "Depends on",
+  dependsHint:
+    "Tick the tasks that must finish first. With none ticked, this task depends on nothing; for the reverse relation, open it in the other task.",
   warning: "Warning",
   info: "Required documents",
   links: "Resources",

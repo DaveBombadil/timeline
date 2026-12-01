@@ -16,7 +16,7 @@ interface Arrow {
 }
 
 const ARROW_FILL: Record<Status, string> = {
-  pending: "#b0453a",
+  pending: "#7393ab",
   done: "#4f9474",
   skipped: "#9aa9b4",
 };

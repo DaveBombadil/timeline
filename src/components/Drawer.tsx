@@ -281,6 +281,7 @@ export function Drawer({
 
           <div className="field">
             <span className="field__label">{s.dependsOn}</span>
+            <p className="muted">{s.dependsHint}</p>
             <div className="deps">
               {others.length === 0 && <p className="muted">{s.noDeps}</p>}
               {others.map((item) => {

@@ -96,9 +96,9 @@ Es un cambio de arquitectura aparte, no un requisito del despliegue.
   «Depende de» / «Bloquea a».
 - **Dependencias y bloqueos visibles**: el cronograma dibuja flechas entre tareas dependientes y las
   tareas bloqueadas aparecen rayadas y con candado; la vista de lista muestra una etiqueta
-  «Bloqueada». Las flechas que bloquean (la tarea de origen sigue pendiente) van en rojo; cuando la
-  tarea de origen ya está hecha pasan a verde, y las omitidas salen en gris discontinuo. El
-  conmutador «Dependencias» oculta o muestra las flechas.
+  «Bloqueada». En el editor, «Depende de» muestra todas las tareas como opciones: las marcadas son
+  las dependencias reales y el resto solo candidatas. El conmutador «Dependencias» oculta o muestra
+  las flechas.
 - **Alta de tareas y fases** sin salir de la interfaz.
 - **Importar / exportar `.md`**: pegar texto o elegir archivo; exporta el idioma activo.
 - **Enlace de traspaso**: «Compartir» genera una URL autocontenida con el plan actual (comprimido
