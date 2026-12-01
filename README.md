@@ -105,8 +105,8 @@ Por debajo de 720 px de ancho —o en pantallas bajas de hasta 960 px, como un m
 app cambia de piel; el escritorio no cambia. La interfaz móvil está pensada para el pulgar y para
 leer el plan con un eje temporal claro:
 
-- **Barra superior compacta** con el rango del plan, el progreso y un menú «⋯» (idioma, fecha de
-  inicio, importar / exportar / restaurar).
+- **Barra superior compacta** con el rango del plan, el progreso, el selector de idioma
+  (ES/DE/EN, siempre visible) y un menú «⋯» (fecha de inicio, importar / exportar / restaurar).
 - **Navegación inferior** fija: Cronograma · nueva tarea · Lista.
 - **Cronograma real, con un solo eje temporal**. La columna de tareas queda congelada a la izquierda
   (156 px por defecto en vertical y 210 px en apaisado) y el gráfico se desplaza en horizontal sobre

@@ -59,7 +59,7 @@
     flex: 0 0 auto;
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 6px;
     padding: calc(9px + env(safe-area-inset-top)) 12px 9px;
     background: rgba(252, 254, 255, 0.84);
     border-bottom: 1px solid rgba(255, 255, 255, 0.72);
@@ -88,7 +88,7 @@
   }
 
   .m-bar__title strong {
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
     letter-spacing: -0.01em;
     white-space: nowrap;
@@ -166,6 +166,35 @@
 
   .m-iconbtn:active {
     background: rgba(255, 255, 255, 0.65);
+  }
+
+  .m-langbtn {
+    position: relative;
+    flex: 0 0 auto;
+    height: 30px;
+    min-width: 28px;
+    padding: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 1px 2px rgba(12, 28, 42, 0.05);
+    color: var(--ink-2);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .m-langbtn::after {
+    content: "";
+    position: absolute;
+    inset: -7px -4px;
+  }
+
+  .m-langbtn:active {
+    background: rgba(255, 255, 255, 0.85);
   }
 
   /* ── Main + bottom nav ────────────────────────────────── */

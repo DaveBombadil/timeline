@@ -13,6 +13,7 @@ import { Drawer } from "./components/Drawer";
 import { ImportDialog } from "./components/ImportDialog";
 import { Check } from "./components/Icons";
 import { MobileBar, MobileNav } from "./components/mobile/MobileChrome";
+import { MobileLangSheet } from "./components/mobile/MobileLangSheet";
 import { MobileMenu } from "./components/mobile/MobileMenu";
 import { MobileTaskList } from "./components/mobile/MobileTaskList";
 import { MobileTaskSheet } from "./components/mobile/MobileTaskSheet";
@@ -31,6 +32,7 @@ export default function App() {
   const [editId, setEditId] = useState<string | null>(null);
   const [lastPhaseId, setLastPhaseId] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [langOpen, setLangOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
@@ -104,7 +106,7 @@ export default function App() {
   };
 
   if (mobile) {
-    const overlayOpen = Boolean(detailTask || drawerTask || menuOpen || importOpen);
+    const overlayOpen = Boolean(detailTask || drawerTask || menuOpen || langOpen || importOpen);
 
     return (
       <>
@@ -124,6 +126,7 @@ export default function App() {
             startDate={plan.startDate}
             endDate={endIso}
             onMenu={() => setMenuOpen(true)}
+            onLangOpen={() => setLangOpen(true)}
           />
 
           <main className={view === "gantt" ? "m-main m-main--chart" : "m-main m-main--list"}>
@@ -179,6 +182,14 @@ export default function App() {
             showToast(s.exportMd);
           }}
           onReset={handleReset}
+        />
+
+        <MobileLangSheet
+          open={langOpen}
+          onClose={() => setLangOpen(false)}
+          s={s}
+          lang={lang}
+          onLang={store.setLang}
         />
 
         {drawerTask && (

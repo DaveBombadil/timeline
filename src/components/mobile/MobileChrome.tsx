@@ -11,6 +11,7 @@ export function MobileBar({
   startDate,
   endDate,
   onMenu,
+  onLangOpen,
 }: {
   s: Strings;
   lang: Lang;
@@ -19,6 +20,7 @@ export function MobileBar({
   startDate: string;
   endDate: string;
   onMenu: () => void;
+  onLangOpen: () => void;
 }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
@@ -57,6 +59,16 @@ export function MobileBar({
           <b>{done}</b>/{total}
         </span>
       </span>
+
+      <button
+        type="button"
+        className="m-langbtn"
+        onClick={onLangOpen}
+        aria-haspopup="dialog"
+        aria-label={`${s.languageLabel}: ${lang.toUpperCase()}`}
+      >
+        {lang.toUpperCase()}
+      </button>
 
       <button type="button" className="m-iconbtn" onClick={onMenu} aria-label={s.openMenu}>
         <More />
