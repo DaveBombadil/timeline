@@ -45,16 +45,20 @@ npx vercel --prod    # crea el proyecto y publica en <proyecto>.vercel.app
 
 ### 2. Dominio
 
-En el proyecto de Vercel: **Settings → Domains → Add** y escribe el dominio. Después añade en tu
-registrador los registros que Vercel te muestre (habitualmente):
+El despliegue vive en **`timeline.gradiens.es`**, un subdominio de `gradiens.es` (que ya está en
+Vercel y tiene el DNS en IONOS). En el proyecto de Vercel: **Settings → Domains → Add** y escribe
+`timeline.gradiens.es`. Vercel indica el destino CNAME; se añade en IONOS
+(**Dominios → gradiens.es → DNS**), sin tocar la raíz ni `www`, que siguen sirviendo la web de
+Gradiens:
 
 | Tipo | Nombre | Valor |
 | --- | --- | --- |
-| `A` | `@` (raíz) | `76.76.21.21` |
-| `CNAME` | `www` | `cname.vercel-dns.com` |
+| `CNAME` | `timeline` | el que muestre Vercel (`cname.vercel-dns.com`) |
 
-Con uno de los dos basta: Vercel redirige el que no elijas. El certificado se emite solo en cuanto
-propaga el DNS (minutos, a veces hasta unas horas).
+El certificado se emite solo en cuanto propaga el DNS (minutos, a veces unas horas).
+
+Si algún día se publica en la raíz del dominio haría falta además `A @ → 216.198.79.1` y
+`CNAME www → cname.vercel-dns.com`; Vercel redirige el que no se elija como canónico.
 
 ### 3. ¿Hace falta Supabase?
 
@@ -234,6 +238,9 @@ importado solo en español sigue siendo usable con la interfaz en alemán.
   Gantt.
 - **Ancho ajustado**: en escala Normal el gráfico se estira para mostrar el plan completo sin scroll
   horizontal; Compacta y Detalle son elecciones explícitas.
+- **Rampa de fases cálida → azul**: terracota, ocre, verde, turquesa y el azul de la app, en el orden
+  del proceso. El rojo de «Hoy» queda cerca del extremo cálido y el azul final coincide con el acento
+  de la interfaz.
 - **Tipografía**: Inter (400/500/600/700), cifras tabulares para fechas y duraciones.
 
 ## Corrección jurídica incorporada
