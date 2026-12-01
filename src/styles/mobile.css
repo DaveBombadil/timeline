@@ -105,6 +105,23 @@
     text-overflow: ellipsis;
   }
 
+  @media (max-width: 360px) {
+    .m-bar {
+      gap: 4px;
+      padding-left: 9px;
+      padding-right: 9px;
+    }
+
+    .m-bar__title small,
+    .m-bar__mark {
+      display: none;
+    }
+
+    .m-bar__title strong {
+      font-size: 13px;
+    }
+  }
+
   .m-bar__progress {
     flex: 0 0 auto;
     display: inline-flex;
@@ -166,6 +183,10 @@
 
   .m-iconbtn:active {
     background: rgba(255, 255, 255, 0.65);
+  }
+
+  .m-iconbtn--share {
+    margin: -7px 0;
   }
 
   .m-langbtn {

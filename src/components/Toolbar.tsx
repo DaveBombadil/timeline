@@ -1,7 +1,7 @@
 import type { Lang } from "../data/types";
 import { LANGS, formatDate } from "../data/types";
 import type { Strings } from "../data/ui";
-import { Calendar, Download, Link, Plus, Reset, Upload } from "./Icons";
+import { Calendar, Download, Plus, Reset, Share, Upload } from "./Icons";
 
 export type View = "gantt" | "list";
 
@@ -155,7 +155,7 @@ export function Toolbar({
               aria-label={s.shareLink}
               title={s.shareLink}
             >
-              <Link size={15} />
+              <Share size={15} />
               <span>{s.shareLink}</span>
             </button>
             <button type="button" className="btn btn--icon" onClick={onReset} title={s.reset} aria-label={s.reset}>

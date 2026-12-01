@@ -168,6 +168,7 @@ export default function App() {
             endDate={endIso}
             onMenu={() => setMenuOpen(true)}
             onLangOpen={() => setLangOpen(true)}
+            onShare={handleShare}
           />
 
           <main className={view === "gantt" ? "m-main m-main--chart" : "m-main m-main--list"}>

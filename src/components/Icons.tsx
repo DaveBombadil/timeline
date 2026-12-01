@@ -74,6 +74,15 @@ export const Link = ({ size = 14, ...p }: P) => (
   </svg>
 );
 
+/** Lucide "share" (https://lucide.dev/icons/share) — the standard share glyph. */
+export const Share = ({ size = 16, ...p }: P) => (
+  <svg {...base(size)} {...p}>
+    <path d="M12 2v13" />
+    <path d="m16 6-4-4-4 4" />
+    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+  </svg>
+);
+
 export const Chevron = ({ size = 16, ...p }: P) => (
   <svg {...base(size)} {...p}><path d="M6 9l6 6 6-6" /></svg>
 );

@@ -1,7 +1,7 @@
 import type { Lang } from "../../data/types";
 import { LANGS, formatDate } from "../../data/types";
 import type { Strings } from "../../data/ui";
-import { Check, Download, Link, Reset, Upload, X } from "../Icons";
+import { Check, Download, Reset, Share, Upload, X } from "../Icons";
 import { MobileSheet } from "./MobileSheet";
 
 export function MobileMenu({
@@ -123,7 +123,7 @@ export function MobileMenu({
               onClose();
             }}
           >
-            <Link size={17} />
+            <Share size={17} />
             <span>{s.shareLink}</span>
           </button>
           <button type="button" className="is-danger" onClick={onReset}>

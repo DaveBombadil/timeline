@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Lang, Plan } from "../data/types";
 import { formatDate } from "../data/types";
 import type { Strings } from "../data/ui";
-import { Check, Link, X } from "./Icons";
+import { Check, Share, X } from "./Icons";
 
 export function ShareDialog({
   plan,
@@ -58,7 +58,7 @@ export function ShareDialog({
         <p className="modal__hint">{s.shareBody(plan.phases.length, plan.tasks.length, done)}</p>
 
         <p className="modal__meta">
-          <Link size={13} />
+          <Share size={13} />
           {s.startDateLabel}: {formatDate(plan.startDate, lang)}
         </p>
 

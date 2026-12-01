@@ -1,7 +1,7 @@
 import type { Lang } from "../../data/types";
 import { formatDate } from "../../data/types";
 import type { Strings } from "../../data/ui";
-import { ListIcon, More, Plus, Timeline } from "../Icons";
+import { ListIcon, More, Plus, Share, Timeline } from "../Icons";
 
 export function MobileBar({
   s,
@@ -12,6 +12,7 @@ export function MobileBar({
   endDate,
   onMenu,
   onLangOpen,
+  onShare,
 }: {
   s: Strings;
   lang: Lang;
@@ -21,6 +22,7 @@ export function MobileBar({
   endDate: string;
   onMenu: () => void;
   onLangOpen: () => void;
+  onShare: () => void;
 }) {
   const pct = total === 0 ? 0 : Math.round((done / total) * 100);
 
@@ -68,6 +70,16 @@ export function MobileBar({
         aria-label={`${s.languageLabel}: ${lang.toUpperCase()}`}
       >
         {lang.toUpperCase()}
+      </button>
+
+      <button
+        type="button"
+        className="m-iconbtn m-iconbtn--share"
+        onClick={onShare}
+        aria-label={s.shareLink}
+        title={s.shareLink}
+      >
+        <Share size={19} />
       </button>
 
       <button type="button" className="m-iconbtn" onClick={onMenu} aria-label={s.openMenu}>
