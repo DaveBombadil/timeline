@@ -90,7 +90,7 @@ export default function App() {
 
   useEffect(() => {
     if (!leaving) return;
-    const timer = window.setTimeout(() => setLeaving(null), 560);
+    const timer = window.setTimeout(() => setLeaving(null), 480);
     return () => window.clearTimeout(timer);
   }, [leaving]);
 
