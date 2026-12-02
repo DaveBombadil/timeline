@@ -175,8 +175,11 @@ export function TaskDetail({
           )}
         </div>
 
-        <div className="tdetail__block">
-          <span className="tdetail__label">{s.blocks}</span>
+        <div className="tdetail__block tdetail__block--accent">
+          <span className="tdetail__label tdetail__label--accent">
+            {s.blocks}
+            {blocks.length > 0 && <span className="tagcount">{blocks.length}</span>}
+          </span>
           {blocks.length > 0 ? (
             <ul className="rellist">
               {blocks.map((item) => (

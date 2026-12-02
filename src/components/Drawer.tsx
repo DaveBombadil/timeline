@@ -280,7 +280,7 @@ export function Drawer({
           </label>
 
           <div className="field">
-            <span className="field__label">{s.dependsOn}</span>
+            <span className="field__label">{s.dependsEdit}</span>
             <p className="muted">{s.dependsHint}</p>
             <div className="deps">
               {others.length === 0 && <p className="muted">{s.noDeps}</p>}
@@ -309,8 +309,11 @@ export function Drawer({
           </div>
 
           {blocks.length > 0 && (
-            <div className="field">
-              <span className="field__label">{s.blocks}</span>
+            <div className="field field--blocks">
+              <span className="field__label">
+                {s.blocks}
+                <span className="tagcount">{blocks.length}</span>
+              </span>
               <ul className="rellist">
                 {blocks.map((item) => (
                   <RelationRow key={item.id} task={item} lang={editLang} s={s} />
