@@ -1569,7 +1569,8 @@ a {
   backdrop-filter: blur(34px) saturate(160%);
   border-left: 1px solid var(--line);
   box-shadow: -24px 0 60px -30px rgba(10, 24, 36, 0.55);
-  animation: slide 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: slide 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
 }
 
 @keyframes slide {
