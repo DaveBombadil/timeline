@@ -10,6 +10,7 @@ export function TaskList({
   spans,
   lang,
   s,
+  selected,
   onSelect,
   onToggle,
   onAddTask,
@@ -19,6 +20,7 @@ export function TaskList({
   spans: Record<string, Span>;
   lang: Lang;
   s: Strings;
+  selected: string | null;
   onSelect: (id: string) => void;
   onToggle: (id: string) => void;
   onAddTask: (phaseId: string) => void;
@@ -97,6 +99,7 @@ export function TaskList({
                   data-status={task.status}
                   data-blocked={blocked ? "true" : undefined}
                   data-active={open ? "true" : undefined}
+                  data-selected={selected === task.id ? "true" : undefined}
                   data-task-id={task.id}
                 >
                     <button

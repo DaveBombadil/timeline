@@ -357,6 +357,7 @@ export default function App() {
               spans={spans}
               lang={lang}
               s={s}
+              selected={selected}
               zoom={zoom}
               onZoom={setZoom}
               onSelect={setSelected}
@@ -370,6 +371,7 @@ export default function App() {
               spans={spans}
               lang={lang}
               s={s}
+              selected={selected}
               onSelect={setSelected}
               onToggle={handleToggle}
               onAddTask={handleAddInPhase}

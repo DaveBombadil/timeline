@@ -67,6 +67,7 @@ export function Gantt({
   spans,
   lang,
   s,
+  selected,
   zoom,
   onZoom,
   onSelect,
@@ -78,6 +79,7 @@ export function Gantt({
   spans: Record<string, Span>;
   lang: Lang;
   s: Strings;
+  selected: string | null;
   zoom: Zoom;
   onZoom: (zoom: Zoom) => void;
   onSelect: (id: string) => void;
@@ -318,6 +320,7 @@ export function Gantt({
                         data-status={task.status}
                         data-blocked={blocked ? "true" : undefined}
                         data-active={open ? "true" : undefined}
+                        data-selected={selected === task.id ? "true" : undefined}
                         data-task-id={task.id}
                       >
                           <div className="grow__label">
