@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Lang, Plan, Status, Task, Text } from "../data/types";
 import { LANGS, pick } from "../data/types";
 import type { Strings } from "../data/ui";
@@ -18,6 +18,7 @@ export function Drawer({
   onAddPhase,
   modal = true,
   ghost = false,
+  initialScroll,
 }: {
   task: Task;
   plan: Plan;
@@ -29,6 +30,7 @@ export function Drawer({
   onAddPhase: (name: string) => string;
   modal?: boolean;
   ghost?: boolean;
+  initialScroll?: number;
 }) {
   const [draft, setDraft] = useState<Task>(() => JSON.parse(JSON.stringify(task)) as Task);
   const [editLang, setEditLang] = useState<Lang>(lang);
@@ -55,6 +57,12 @@ export function Drawer({
       if (previous?.isConnected) previous.focus();
     };
   }, [ghost]);
+
+  /* Restore the leaving card's scroll before the browser paints it. */
+  useLayoutEffect(() => {
+    if (initialScroll == null) return;
+    panelRef.current?.querySelector(".drawer__body")?.scrollTo({ top: initialScroll });
+  }, [initialScroll]);
 
   const update = (next: Task) => {
     setDraft(next);

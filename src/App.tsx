@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Plan } from "./data/types";
 import { addDays, isoOf, pick, planSpan, progressOf } from "./data/types";
 import { IMAGE_URL, strings } from "./data/ui";
@@ -39,8 +39,7 @@ export default function App() {
   const [importOpen, setImportOpen] = useState(false);
   const [incoming, setIncoming] = useState<Plan | null>(null);
   const [leaving, setLeaving] = useState<Plan["tasks"][number] | null>(null);
-  const lastSelected = useRef<string | null>(null);
-  const tasksRef = useRef(plan.tasks);
+  const [ghostScroll, setGhostScroll] = useState<number | undefined>(undefined);
   const [toast, setToast] = useState<string | null>(null);
 
   const counts = progressOf(plan);
@@ -53,6 +52,20 @@ export default function App() {
     setToast(message);
     window.setTimeout(() => setToast(null), 2600);
   }, []);
+
+  /* The card left underneath and the incoming one mount in the same commit, so
+     there is never an empty frame between them while the slide plays. */
+  const selectTask = useCallback(
+    (id: string | null) => {
+      if (id && id !== selected) {
+        const current = plan.tasks.find((item) => item.id === selected) ?? null;
+        setLeaving(current);
+        setGhostScroll(document.querySelector(".drawer__body")?.scrollTop ?? 0);
+      }
+      setSelected(id);
+    },
+    [plan.tasks, selected],
+  );
 
   useEffect(() => {
     let active = true;
@@ -76,23 +89,8 @@ export default function App() {
   }, [s, showToast]);
 
   useEffect(() => {
-    tasksRef.current = plan.tasks;
-  }, [plan.tasks]);
-
-  /* Switching tasks stacks the new panel on top of the one being left, like a
-     card laid over another, so the slide-in plays even with a panel open. */
-  useEffect(() => {
-    const previous = lastSelected.current;
-    lastSelected.current = selected;
-    if (!previous || !selected || previous === selected) return;
-    const task = tasksRef.current.find((item) => item.id === previous);
-    // oxlint-disable-next-line react/set-state-in-effect
-    if (task) setLeaving(task);
-  }, [selected]);
-
-  useEffect(() => {
     if (!leaving) return;
-    const timer = window.setTimeout(() => setLeaving(null), 520);
+    const timer = window.setTimeout(() => setLeaving(null), 560);
     return () => window.clearTimeout(timer);
   }, [leaving]);
 
@@ -158,12 +156,12 @@ export default function App() {
       selectedTask?.phaseId ?? plan.phases[0]?.id ?? "";
     if (!phaseId) return;
     const id = store.addTask(phaseId);
-    setSelected(id);
+    selectTask(id);
   };
 
   const handleAddInPhase = (phaseId: string) => {
     const id = store.addTask(phaseId);
-    setSelected(id);
+    selectTask(id);
   };
 
   const handleMobileAdd = () => {
@@ -384,7 +382,7 @@ export default function App() {
               selected={selected}
               zoom={zoom}
               onZoom={setZoom}
-              onSelect={setSelected}
+              onSelect={selectTask}
               onToggle={handleToggle}
               onAddTask={handleAddInPhase}
               onInfoToggle={handleInfoToggle}
@@ -396,7 +394,7 @@ export default function App() {
               lang={lang}
               s={s}
               selected={selected}
-              onSelect={setSelected}
+              onSelect={selectTask}
               onToggle={handleToggle}
               onAddTask={handleAddInPhase}
               onInfoToggle={handleInfoToggle}
@@ -434,6 +432,7 @@ export default function App() {
           s={s}
           modal={false}
           ghost
+          initialScroll={ghostScroll}
           onClose={() => undefined}
           onSave={() => undefined}
           onDelete={() => undefined}
