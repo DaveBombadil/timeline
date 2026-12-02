@@ -1540,13 +1540,12 @@ a {
   backdrop-filter: blur(34px) saturate(160%);
   border-left: 1px solid var(--line);
   box-shadow: -24px 0 60px -30px rgba(10, 24, 36, 0.55);
-  animation: slide 300ms var(--ease);
+  animation: slide 450ms cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @keyframes slide {
   from {
-    transform: translateX(28px);
-    opacity: 0;
+    transform: translateX(100%);
   }
 }
 

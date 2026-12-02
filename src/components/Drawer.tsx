@@ -53,6 +53,18 @@ export function Drawer({
     };
   }, []);
 
+  /* Switching tasks keeps the panel mounted, so the slide-in only plays when
+     the editor opens; the draft follows the task now on show. */
+  useEffect(() => {
+    // oxlint-disable-next-line react/set-state-in-effect
+    setDraft((current) =>
+      current.id === task.id ? current : (JSON.parse(JSON.stringify(task)) as Task),
+    );
+    panelRef.current?.querySelector(".drawer__body")?.scrollTo({ top: 0 });
+    // Only the id matters: edits come through onSave and must not reset the draft.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
+  }, [task.id]);
+
   const update = (next: Task) => {
     setDraft(next);
     onSave(next);
