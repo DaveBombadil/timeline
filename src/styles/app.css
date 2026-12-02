@@ -714,31 +714,17 @@ a {
   box-shadow: inset 3px 0 0 var(--accent-2);
 }
 
-/* The row whose editor is open rises off the plan like a card. */
-.grow[data-selected="true"] {
-  position: relative;
-  z-index: 3;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(226, 239, 251, 0.96));
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 2px 4px -2px rgba(9, 24, 38, 0.4),
-    0 16px 26px -12px rgba(9, 24, 38, 0.42),
-    0 34px 56px -32px rgba(9, 24, 38, 0.5);
-  border-top-color: transparent;
-  border-radius: 10px;
-}
-
+/* The task open in the editor lifts off the names column like a card. */
 .grow[data-selected="true"] .grow__label {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(229, 240, 251, 0.96));
-  border-radius: 10px 0 0 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(226, 239, 251, 0.98));
+  border-right-color: transparent;
+  border-radius: 9px;
   box-shadow:
     inset 3px 0 0 var(--accent),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-}
-
-.grow[data-selected="true"] .grow__track {
-  background-color: transparent;
-  border-radius: 0 10px 10px 0;
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 4px -2px rgba(9, 24, 38, 0.4),
+    0 16px 26px -12px rgba(9, 24, 38, 0.45),
+    0 30px 50px -30px rgba(9, 24, 38, 0.4);
 }
 
 .grow__main {
@@ -1541,6 +1527,16 @@ a {
 
 .drawer > .drawer__scrim {
   display: none;
+}
+
+/* Card left behind while the next one slides over it. */
+.drawer--ghost {
+  pointer-events: none;
+}
+
+.drawer--ghost .drawer__panel {
+  pointer-events: none;
+  animation: none;
 }
 
 .drawer__panel:focus,

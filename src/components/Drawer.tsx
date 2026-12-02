@@ -17,6 +17,7 @@ export function Drawer({
   onDelete,
   onAddPhase,
   modal = true,
+  ghost = false,
 }: {
   task: Task;
   plan: Plan;
@@ -27,6 +28,7 @@ export function Drawer({
   onDelete: (id: string) => void;
   onAddPhase: (name: string) => string;
   modal?: boolean;
+  ghost?: boolean;
 }) {
   const [draft, setDraft] = useState<Task>(() => JSON.parse(JSON.stringify(task)) as Task);
   const [editLang, setEditLang] = useState<Lang>(lang);
@@ -41,6 +43,7 @@ export function Drawer({
   }, [onClose]);
 
   useEffect(() => {
+    if (ghost) return;
     const previous = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
@@ -51,7 +54,7 @@ export function Drawer({
       window.removeEventListener("keydown", onKey);
       if (previous?.isConnected) previous.focus();
     };
-  }, []);
+  }, [ghost]);
 
   const update = (next: Task) => {
     setDraft(next);
@@ -82,7 +85,14 @@ export function Drawer({
   };
 
   return (
-    <div className="drawer" role="dialog" aria-modal={modal ? "true" : undefined} aria-labelledby="drawer-title">
+    <div
+      className={ghost ? "drawer drawer--ghost" : "drawer"}
+      role="dialog"
+      aria-modal={modal ? "true" : undefined}
+      aria-hidden={ghost ? true : undefined}
+      inert={ghost ? true : undefined}
+      aria-labelledby="drawer-title"
+    >
       <button type="button" className="drawer__scrim" onClick={onClose} aria-label={s.close} />
       <div
         className="drawer__panel"

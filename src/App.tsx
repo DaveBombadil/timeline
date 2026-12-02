@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Plan } from "./data/types";
 import { addDays, isoOf, pick, planSpan, progressOf } from "./data/types";
 import { IMAGE_URL, strings } from "./data/ui";
@@ -38,6 +38,9 @@ export default function App() {
   const [langOpen, setLangOpen] = useState(false);
   const [importOpen, setImportOpen] = useState(false);
   const [incoming, setIncoming] = useState<Plan | null>(null);
+  const [leaving, setLeaving] = useState<Plan["tasks"][number] | null>(null);
+  const lastSelected = useRef<string | null>(null);
+  const tasksRef = useRef(plan.tasks);
   const [toast, setToast] = useState<string | null>(null);
 
   const counts = progressOf(plan);
@@ -71,6 +74,27 @@ export default function App() {
       window.removeEventListener("hashchange", read);
     };
   }, [s, showToast]);
+
+  useEffect(() => {
+    tasksRef.current = plan.tasks;
+  }, [plan.tasks]);
+
+  /* Switching tasks stacks the new panel on top of the one being left, like a
+     card laid over another, so the slide-in plays even with a panel open. */
+  useEffect(() => {
+    const previous = lastSelected.current;
+    lastSelected.current = selected;
+    if (!previous || !selected || previous === selected) return;
+    const task = tasksRef.current.find((item) => item.id === previous);
+    // oxlint-disable-next-line react/set-state-in-effect
+    if (task) setLeaving(task);
+  }, [selected]);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const timer = window.setTimeout(() => setLeaving(null), 520);
+    return () => window.clearTimeout(timer);
+  }, [leaving]);
 
   /* Desktop: the rest of the app stays usable while a task is open. Clicking
      another task switches straight to it; clicking a non-interactive spot
@@ -401,6 +425,21 @@ export default function App() {
         </div>
       </main>
       </div>
+
+      {leaving && (
+        <Drawer
+          task={leaving}
+          plan={plan}
+          lang={lang}
+          s={s}
+          modal={false}
+          ghost
+          onClose={() => undefined}
+          onSave={() => undefined}
+          onDelete={() => undefined}
+          onAddPhase={() => ""}
+        />
+      )}
 
       {selectedTask && (
         <Drawer
