@@ -1490,6 +1490,19 @@ a {
   animation: fade 260ms var(--ease);
 }
 
+/* Desktop: the task editor floats without dimming or blocking the plan. */
+.drawer {
+  pointer-events: none;
+}
+
+.drawer__panel {
+  pointer-events: auto;
+}
+
+.drawer > .drawer__scrim {
+  display: none;
+}
+
 .drawer__panel:focus,
 .modal__panel:focus {
   outline: none;

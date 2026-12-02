@@ -16,6 +16,7 @@ export function Drawer({
   onSave,
   onDelete,
   onAddPhase,
+  modal = true,
 }: {
   task: Task;
   plan: Plan;
@@ -25,6 +26,7 @@ export function Drawer({
   onSave: (task: Task) => void;
   onDelete: (id: string) => void;
   onAddPhase: (name: string) => string;
+  modal?: boolean;
 }) {
   const [draft, setDraft] = useState<Task>(() => JSON.parse(JSON.stringify(task)) as Task);
   const [editLang, setEditLang] = useState<Lang>(lang);
@@ -80,7 +82,7 @@ export function Drawer({
   };
 
   return (
-    <div className="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div className="drawer" role="dialog" aria-modal={modal ? "true" : undefined} aria-labelledby="drawer-title">
       <button type="button" className="drawer__scrim" onClick={onClose} aria-label={s.close} />
       <div
         className="drawer__panel"

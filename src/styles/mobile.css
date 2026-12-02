@@ -1477,9 +1477,11 @@
   .drawer {
     align-items: flex-end;
     z-index: 78;
+    pointer-events: auto;
   }
 
-  .drawer__scrim {
+  .drawer > .drawer__scrim {
+    display: block;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

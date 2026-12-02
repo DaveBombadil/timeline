@@ -72,6 +72,28 @@ export default function App() {
     };
   }, [s, showToast]);
 
+  /* Desktop: the rest of the app stays usable while a task is open. Clicking
+     another task switches straight to it; clicking a non-interactive spot
+     closes the open task. */
+  useEffect(() => {
+    if (mobile || !selected) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Element | null;
+      if (!target) return;
+      if (target.closest(".drawer__panel")) return;
+      if (
+        target.closest(
+          "button, a, input, select, textarea, label, [role='button'], [role='checkbox']",
+        )
+      ) {
+        return;
+      }
+      setSelected(null);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [mobile, selected]);
+
   const handleShare = useCallback(async () => {
     let url: string;
     try {
@@ -300,7 +322,7 @@ export default function App() {
         <img src={IMAGE_URL} alt="" />
       </div>
 
-      <div className="chrome" inert={selectedTask || importOpen || incoming ? true : undefined}>
+      <div className="chrome" inert={importOpen || incoming ? true : undefined}>
       <Toolbar
         s={s}
         lang={lang}
@@ -385,6 +407,7 @@ export default function App() {
           plan={plan}
           lang={lang}
           s={s}
+          modal={false}
           onClose={() => setSelected(null)}
           onSave={(task) => {
             store.patchTask(task.id, task);
