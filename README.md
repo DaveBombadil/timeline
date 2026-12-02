@@ -64,9 +64,15 @@ Si algún día se publica en la raíz del dominio haría falta además `A @ → 
 
 No para publicar. El plan y las marcas se guardan en `localStorage` (`matrona-plan-v3`): cada
 dispositivo tiene su copia. Para pasarla de uno a otro hay dos caminos sin servidor: exportar e
-importar el `.md`, o usar «Compartir», que mete el plan entero comprimido (gzip + base64url) en
-el fragmento de la URL. El fragmento no se envía al servidor ni aparece en `Referer`; al abrir el
-enlace en otro dispositivo la app muestra un resumen y solo sustituye la copia local si se confirma.
+importar el `.md`, o usar «Compartir», que mete el plan en el fragmento de la URL. El fragmento no
+se envía al servidor ni aparece en `Referer`; al abrir el enlace en otro dispositivo la app muestra
+un resumen y solo sustituye la copia local si se confirma. El enlace no lleva el plan entero: como
+el plan base ya viene en la app, lleva solo la fecha de inicio y las diferencias (tareas y fases
+creadas, borradas o cambiadas) en un **delta binario compacto** (base64url, con gzip solo si
+compensa). Así un enlace normal de progreso ronda los 40–90 caracteres en vez de los más de 10.000
+del plan completo. El codificador comprueba que el delta se reconstruye exactamente antes de
+ofrecerlo; si algo no encaja usa el delta JSON, y si el plan se ha alejado mucho del base, el plan
+completo. Los enlaces antiguos (plan completo o delta JSON) se siguen leyendo.
 Supabase solo tiene sentido si quieres que móvil y ordenador compartan **el mismo** plan en la nube:
 
 - una tabla `plans` (`id`, `data jsonb`, `updated_at`, `user_id`), con RLS activado y Supabase Auth
@@ -102,10 +108,11 @@ Es un cambio de arquitectura aparte, no un requisito del despliegue.
   «Dependencias» oculta o muestra las flechas.
 - **Alta de tareas y fases** sin salir de la interfaz.
 - **Importar / exportar `.md`**: pegar texto o elegir archivo; exporta el idioma activo.
-- **Enlace de traspaso**: «Compartir» genera una URL autocontenida con el plan actual (comprimido
-  en el fragmento, `src/lib/share.ts`). Al abrirla en otro dispositivo se muestra un resumen y se
-  importa solo si se confirma; nunca pisa la copia local sin permiso. Es una foto fija: si sigues
-  editando, vuelve a copiar el enlace. El enlace también sirve de copia de seguridad.
+- **Enlace de traspaso**: «Compartir» genera una URL con el plan actual (fecha de inicio + delta
+  binario compacto contra el plan base, en el fragmento; `src/lib/share.ts`). Al abrirla en otro
+  dispositivo se muestra un resumen y se importa solo si se confirma; nunca pisa la copia local sin
+  permiso. Es una foto fija: si sigues editando, vuelve a copiar el enlace. El enlace también sirve
+  de copia de seguridad. Los enlaces antiguos (plan completo o delta JSON) se siguen leyendo.
 - **Persistencia local automática** con «Restaurar plan» para volver al plan base.
 - **Tres idiomas** de interfaz (ES/DE/EN). El plan por defecto está traducido a los tres; lo que se
   importa conserva los idiomas que traiga el archivo.
