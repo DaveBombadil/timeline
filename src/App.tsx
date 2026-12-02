@@ -404,6 +404,7 @@ export default function App() {
 
       {selectedTask && (
         <Drawer
+          key={selectedTask.id}
           task={selectedTask}
           plan={plan}
           lang={lang}
