@@ -631,6 +631,10 @@ a {
   overflow: hidden;
 }
 
+.gantt__scroll {
+  padding-left: 8px;
+}
+
 .gantt__body {
   position: relative;
   width: max-content;
@@ -715,16 +719,22 @@ a {
 }
 
 /* The task open in the editor floats above the names column: flat surface and
-   a shadow that wraps all four edges, the top one included. */
+   a shadow that wraps every edge, the sides included. */
 .grow[data-selected="true"] .grow__label {
   z-index: 6;
   background: rgba(255, 255, 255, 0.99);
   border-right-color: transparent;
   box-shadow:
+    -5px 0 10px -6px rgba(9, 24, 38, 0.3),
+    5px 0 10px -6px rgba(9, 24, 38, 0.3),
     0 -5px 12px -6px rgba(9, 24, 38, 0.3),
     0 1px 2px rgba(9, 24, 38, 0.4),
     0 12px 22px -10px rgba(9, 24, 38, 0.42),
     0 0 14px rgba(9, 24, 38, 0.14);
+}
+
+.grow[data-selected="true"] .grow__title {
+  color: var(--accent);
 }
 
 .grow__main {
@@ -1071,10 +1081,16 @@ a {
   background: rgba(255, 255, 255, 0.99);
   border-top-color: transparent;
   box-shadow:
+    -5px 0 10px -6px rgba(9, 24, 38, 0.26),
+    5px 0 10px -6px rgba(9, 24, 38, 0.26),
     0 -5px 12px -6px rgba(9, 24, 38, 0.28),
     0 1px 2px rgba(9, 24, 38, 0.36),
     0 12px 22px -10px rgba(9, 24, 38, 0.38),
     0 0 14px rgba(9, 24, 38, 0.12);
+}
+
+.lrow[data-selected="true"] .lrow__text {
+  color: var(--accent);
 }
 
 .lrow > .tick {
